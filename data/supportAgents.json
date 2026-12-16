@@ -1,0 +1,9 @@
+[
+  {
+    "agentId": "AGT-0001",
+    "name": "testAgent",
+    "email": "support@suport.com",
+    "expertise": "Networks",
+    "availabilityStatus": "Available"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "ticketId": "TKT-0001",
+    "employeeId": "EMP-0001",
+    "category": "Networks",
+    "title": "Networks",
+    "description": "wifi issue",
+    "priority": "Critical",
+    "status": "Resolved",
+    "createdAt": "2026-12-15T03:03:33.871Z"
+  }
+]

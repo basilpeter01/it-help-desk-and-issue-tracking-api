@@ -1,0 +1,226 @@
+{
+  "info": {
+    "name": "IT Help Desk and Issue Tracking API",
+    "description": "Acceptance and endpoint test collection for Project 14: IT Help Desk and Issue Tracking API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Employees",
+      "item": [
+        {
+          "name": "Register Employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Mehta\",\n  \"email\": \"aarav.mehta@company.com\",\n  \"department\": \"Engineering\"\n}"
+            },
+            "url": "{{baseUrl}}/employees"
+          }
+        },
+        {
+          "name": "Get Employee By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/employees/EMP-0001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Support Agents",
+      "item": [
+        {
+          "name": "Register Available Support Agent",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Nair\",\n  \"email\": \"priya.nair@company.com\",\n  \"expertise\": \"Networks\",\n  \"availabilityStatus\": \"Available\"\n}"
+            },
+            "url": "{{baseUrl}}/support-agents"
+          }
+        },
+        {
+          "name": "Register Unavailable Support Agent",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rohan Verma\",\n  \"email\": \"rohan.verma@company.com\",\n  \"expertise\": \"Hardware\",\n  \"availabilityStatus\": \"Busy\"\n}"
+            },
+            "url": "{{baseUrl}}/support-agents"
+          }
+        },
+        {
+          "name": "Get All Support Agents",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/support-agents"
+          }
+        },
+        {
+          "name": "Get Available Support Agents",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/support-agents?status=Available"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Tickets",
+      "item": [
+        {
+          "name": "Create Support Ticket",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"EMP-0001\",\n  \"category\": \"Networks\",\n  \"title\": \"VPN authentication failing\",\n  \"description\": \"Unable to connect to corporate VPN from office laptop.\",\n  \"priority\": \"High\"\n}"
+            },
+            "url": "{{baseUrl}}/tickets"
+          }
+        },
+        {
+          "name": "Get All Tickets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets"
+          }
+        },
+        {
+          "name": "Get Open Tickets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets?status=Open"
+          }
+        },
+        {
+          "name": "Get High Priority Tickets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets?priority=High"
+          }
+        },
+        {
+          "name": "Get Ticket By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets/TKT-0001"
+          }
+        },
+        {
+          "name": "Get Tickets By Employee",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets/employee/EMP-0001"
+          }
+        },
+        {
+          "name": "Update Ticket Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Progress\",\n  \"priority\": \"Critical\"\n}"
+            },
+            "url": "{{baseUrl}}/tickets/TKT-0001/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Assignments",
+      "item": [
+        {
+          "name": "Assign Ticket to Available Agent",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketId\": \"TKT-0001\",\n  \"agentId\": \"AGT-0001\"\n}"
+            },
+            "url": "{{baseUrl}}/assignments"
+          }
+        },
+        {
+          "name": "Attempt Assignment to Unavailable Agent (Expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketId\": \"TKT-0001\",\n  \"agentId\": \"AGT-0002\"\n}"
+            },
+            "url": "{{baseUrl}}/assignments"
+          }
+        },
+        {
+          "name": "Get Assignments By Agent",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/assignments/agent/AGT-0001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Resolutions",
+      "item": [
+        {
+          "name": "Resolve Ticket",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketId\": \"TKT-0001\",\n  \"resolutionNotes\": \"Reset VPN profile and renewed user certificate.\",\n  \"resolutionStatus\": \"Resolved\"\n}"
+            },
+            "url": "{{baseUrl}}/resolutions"
+          }
+        },
+        {
+          "name": "Get Resolution By Ticket",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/resolutions/ticket/TKT-0001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Reports",
+      "item": [
+        {
+          "name": "Get Open Tickets Report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/open-tickets"
+          }
+        },
+        {
+          "name": "Get Overdue Tickets Report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/overdue-tickets"
+          }
+        }
+      ]
+    }
+  ]
+}
+
