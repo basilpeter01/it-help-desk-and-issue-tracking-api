@@ -14,7 +14,7 @@ The server listens on `http://localhost:3000` (override with `PORT`). JSON files
 ## SLA Policy
 
 - **Critical:** 4 hours
-- **High:** 8 hours
+- **High:** 8 hours 
 - **Medium:** 24 hours
 - **Low:** 48 hours
 - **Closed Ticket Reopen Policy:** Reopening `Closed` tickets is disabled (`ALLOW_REOPEN_CLOSED_TICKET = false`).
