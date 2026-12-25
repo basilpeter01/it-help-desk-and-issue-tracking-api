@@ -1,25 +1,41 @@
-# IT Help Desk and Issue Tracking API
+# Project 14: IT Help Desk and Issue Tracking API
 
-REST API built with Node.js and Express.js for managing IT support tickets, assignments, resolutions, and SLA reporting using JSON file persistence.
+## 1. Problem Statement
 
-## Setup & Run
+Develop an IT Help Desk and Issue Tracking REST API for an organization.
 
-```bash
-npm install
-npm start
-```
+Employees should be able to raise IT support tickets related to hardware, software, networks, and account access. Support staff can assign tickets, update their status, and record resolution details.
 
-The server listens on `http://localhost:3000` (override with `PORT`). JSON files are auto-initialized in `data/`.
+The system should track priority, issue status, and resolution time.
 
-## SLA Policy
+---
 
-- **Critical:** 4 hours
-- **High:** 8 hours 
-- **Medium:** 24 hours
-- **Low:** 48 hours
-- **Closed Ticket Reopen Policy:** Reopening `Closed` tickets is disabled (`ALLOW_REOPEN_CLOSED_TICKET = false`).
+## 2. Entities
 
-## Endpoints
+| Entity | Important Attributes |
+| --- | --- |
+| **Employee** | `employeeId`, `name`, `email`, `department`, `status` |
+| **SupportAgent** | `agentId`, `name`, `email`, `expertise`, `availabilityStatus` |
+| **Ticket** | `ticketId`, `employeeId`, `category`, `title`, `description`, `priority`, `status`, `createdAt` |
+| **Assignment** | `assignmentId`, `ticketId`, `agentId`, `assignedAt`, `status` |
+| **Resolution** | `resolutionId`, `ticketId`, `resolutionNotes`, `resolvedAt`, `resolutionStatus` |
+
+---
+
+## 3. Functional Requirements
+
+1. Register employees and support agents.
+2. Create support tickets.
+3. Assign tickets to available support agents.
+4. Retrieve tickets by employee, agent, category, or status.
+5. Update ticket priority and status.
+6. Record ticket resolution.
+7. Calculate resolution duration.
+8. Identify open and overdue tickets using a defined service-level threshold.
+
+---
+
+## 4. Endpoints
 
 - `POST /api/employees`
 - `GET /api/employees/:id`
@@ -37,7 +53,12 @@ The server listens on `http://localhost:3000` (override with `PORT`). JSON files
 - `GET /api/reports/open-tickets`
 - `GET /api/reports/overdue-tickets`
 
-## Postman Collection
+---
 
-Import `postman/IT-Help-Desk.postman_collection.json` into Postman to run all acceptance tests.
+## 5. SLA Policy
 
+- **Critical:** 4 hours
+- **High:** 8 hours
+- **Medium:** 24 hours
+- **Low:** 48 hours
+- **Closed Ticket Reopen Policy:** Reopening `Closed` tickets is disabled (`ALLOW_REOPEN_CLOSED_TICKET = false`).
